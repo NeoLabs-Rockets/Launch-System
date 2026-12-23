@@ -19,7 +19,7 @@ import { createWakeLock } from './launch/wake-lock.js';
 import { askConfirm } from './lib/confirm.js';
 import { el, setText } from './lib/dom.js';
 import { createLiveView } from './live/live-view.js';
-import { createLogView } from './live/log-view.js';
+import { createLogView } from './live/log-panel.js';
 import { createNavigation } from './nav.js';
 import { createReplayView } from './replay/replay-view.js';
 import { PlanStore } from './rocket/plan-store.js';
@@ -28,7 +28,6 @@ import { RocketComputer } from './rocket/rocket-computer.js';
 import { createRocketView } from './rocket/rocket-view.js';
 import { createSettingsPanel } from './rocket/settings-panel.js';
 
-const LOADER_LIMIT_MS = 12000;
 
 const deviceName = () => /iPad/.test(navigator.userAgent) ? 'iPad' : /iPhone/.test(navigator.userAgent) ? 'iPhone'
   : /Android/.test(navigator.userAgent) ? 'Android' : /Mac/.test(navigator.userAgent) ? 'Mac' : /Windows/.test(navigator.userAgent) ? 'Windows' : 'Browser';
@@ -121,10 +120,8 @@ showTime();
 setInterval(showTime, 1000);
 addEventListener('pagehide', () => session.leave());
 
-const hideLoader = () => el('loader').classList.add('hide');
-setTimeout(hideLoader, LOADER_LIMIT_MS);
 log.start(sync);
 log.load();
 session.start();
 if (rocket.link.constructor.supported()) rocket.link.restoreGranted().catch(() => {});
-conditions.start().finally(hideLoader);
+conditions.start();

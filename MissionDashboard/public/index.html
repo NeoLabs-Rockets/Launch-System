@@ -43,10 +43,6 @@
   <symbol id="i-unknown" viewBox="0 0 24 24"><path d="M12 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/></symbol>
 </svg>
 
-<div id="loader">
-  <div class="spin"></div>
-  <div id="load-txt">Finding your location…</div>
-</div>
 
 <header class="top">
   <a class="brand" href="/" data-view="dashboard"><img src="/logo.svg" alt=""><span>NeoLabs Launch</span></a>
@@ -70,6 +66,9 @@
 <main>
 <!-- ══════════════ DASHBOARD ══════════════ -->
 <section class="view active" id="view-dashboard">
+  <div id="load-failed" class="net-banner bad" role="alert" hidden>
+    <span class="net-dot"></span><span>NeoLabs Launch could not load completely, so nothing here works. Turn off your ad blocker for this page, then reload.</span>
+  </div>
   <div id="err-banner" class="net-banner bad" hidden>
     <span class="net-dot"></span><span id="err-text"></span>
     <button class="btn small" id="err-retry" type="button">Try again</button>
@@ -629,6 +628,7 @@
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-<script type="module" src="/js/main.js"></script>
+<!-- One blocked or missing file stops every module, so this must not depend on any of them. -->
+<script type="module" src="/js/main.js" onerror="document.getElementById('load-failed').hidden = false"></script>
 </body>
 </html>

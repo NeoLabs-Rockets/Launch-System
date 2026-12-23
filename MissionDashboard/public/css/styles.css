@@ -267,10 +267,7 @@ td:not(.muted) { white-space: nowrap; } td.mono { font-size: 12px; }
 .sp-ft { padding: 12px 20px; border-top: 1px solid var(--line); }
 .firmware-update-card { display: grid; gap: 8px; padding-bottom: 10px; } .firmware-update-card .kvs { border: 0; padding: 0; } .firmware-update-card.error .help { color: var(--bad); }
 
-/* ── Loader ── */
-#loader { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--bg); color: var(--ink-2); transition: opacity .4s; } #loader.hide { opacity: 0; pointer-events: none; }
-.spin { width: 28px; height: 28px; border: 2px solid var(--line-2); border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; }
-@keyframes spin { to { transform: rotate(1turn); } } @keyframes fade { from { opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
 
 /* ── Smaller screens ── */
 @media (max-width: 1480px) { .top { grid-template-columns: auto auto 1fr; } .clock { display: none; } .dual-pill, .dual-pill b { font-size: 0; } .dual-pill.hot b { font-size: 12px; } }
