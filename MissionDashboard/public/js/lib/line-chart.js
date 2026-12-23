@@ -73,8 +73,9 @@ export function drawLineChart(canvas, { series, xMin, xMax, maxGap, limit = null
   ctx.lineWidth = 4;
   ctx.setLineDash([]);
   for (const [value, y] of [[yMax - margin, 14], [yMin + margin, h - 6]]) {
-    ctx.strokeText(value.toFixed(digits), 6, y);
-    ctx.fillText(value.toFixed(digits), 6, y);
+    const label = value.toFixed(digits).replace(/^-(0(\.0)?)$/, '$1'); // no "-0"
+    ctx.strokeText(label, 6, y);
+    ctx.fillText(label, 6, y);
   }
   return { xMin, xMax, yMin, yMax };
 }

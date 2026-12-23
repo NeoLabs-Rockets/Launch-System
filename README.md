@@ -22,6 +22,14 @@
 
 A single-page web app that runs on a laptop at the launch site and connects to a custom PCB over Bluetooth (BLE).
 
+![Dashboard with the GO check, weather, airspace and connected devices](MissionDashboard/docs/images/dashboard.png)
+
+| Launch console | Live view |
+|---|---|
+| ![Launch console during the countdown](MissionDashboard/docs/images/launch-console.png) | ![Live view with mission clock, gauges and charts after liftoff](MissionDashboard/docs/images/live.png) |
+
+<sub>Screenshots with demo data.</sub>
+
 ### Features
 
 | Feature | Description |
@@ -60,8 +68,6 @@ npm test       # automated tests, including a simulated launch controller
 | `public/js/launch/` | Arming, countdown, hold, abort, sharing with other devices |
 | `public/js/live/`, `replay/`, `camera/`, `finder/` | One folder per view |
 | `test/` | Tests (`node --test`) |
-
-<img width="1889" height="1062" alt="image" src="https://github.com/user-attachments/assets/b27e0e8c-c9e6-4ff2-8b42-a8989720d940" />
 
 
 ---
