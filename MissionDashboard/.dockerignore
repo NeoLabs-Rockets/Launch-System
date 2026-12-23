@@ -5,3 +5,5 @@ npm-debug.log*
 .gitignore
 data
 *.md
+test
+docs

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dashboard", "runtimeExecutable": "node", "runtimeArgs": ["MissionDashboard/server/index.js"], "port": 3456 }
+  ]
+}

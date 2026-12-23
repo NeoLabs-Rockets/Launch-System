@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>NeoLabs Launch</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/inter/index.css">
+<link rel="stylesheet" href="/vendor/fraunces/index.css">
+<link rel="stylesheet" href="/vendor/plex-mono/400.css">
+<link rel="stylesheet" href="/vendor/plex-mono/500.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/styles.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></symbol>
+  <symbol id="i-bad" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V13M12 16v.1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8v.1"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12h8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5M19 10a8 8 0 1 0 1 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2.5 4 6 4 9v4H8v-4c0-3 1-6.500 4-9zM8 12l-3 4v3l3-2M16 12l3 4v3l-3-2M12 19v2M12 9v.1"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5L8 12l10 7zM5 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></symbol>
+  <symbol id="i-partly" viewBox="0 0 24 24"><path d="M8 6V4M3.500 10.500h-1M4.500 6.500l-.7-.7M11.500 6.500l.7-.7M5.500 12A3.500 3.500 0 1 1 11 8.500M9 20h8a4 4 0 0 0 .5-8 5.500 5.500 0 0 0-10.400 1.500A3.300 3.300 0 0 0 9 20z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.500 4.500 0 0 0 .5-9A6 6 0 0 0 6 11.500 3.800 3.800 0 0 0 7 19z"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 7.500 3.300 3.300 0 0 0 7 14zM5 18h14M8 21h8"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.500 3.300 3.300 0 0 0 7 15zM8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 7.500 3.300 3.300 0 0 0 7 14zM13 12l-3 5h4l-2 5"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 24 24"><path d="M12 14V5a2 2 0 0 0-4 0v9a4 4 0 1 0 4 0z"/></symbol>
+</svg>
+
+<div id="loader">
+  <div class="spin"></div>
+  <div id="load-txt">Finding your location…</div>
+</div>
+
+<header class="top">
+  <a class="brand" href="/" data-view="dashboard"><img src="/logo.svg" alt=""><span>NeoLabs Launch</span></a>
+  <nav class="top-nav" aria-label="Mission tools">
+    <a href="/" data-view="dashboard" class="active">Dashboard</a>
+    <a href="/live.html" data-view="live">Live</a>
+    <a href="/finder.html" data-view="finder">Launch site</a>
+    <a href="/camera.html" data-view="camera">Camera</a>
+    <a href="/rc-data.html" data-view="replay">Flights</a>
+  </nav>
+  <div class="actions">
+    <!-- Appear only once a device is in play, so every view shows an armed or lost link -->
+    <span class="dual-pill" id="pill-lc"><i class="dual-pill-dot" id="pill-lc-dot"></i>Controller <b id="pill-lc-val">Offline</b></span>
+    <span class="dual-pill" id="pill-rc"><i class="dual-pill-dot" id="pill-rc-dot"></i>Rocket <b id="pill-rc-val">Offline</b></span>
+    <span class="mono clock" id="hdr-clock">—</span>
+    <button class="icon-btn" id="settings-open" type="button" aria-label="Rocket and firmware settings" title="Rocket and firmware settings"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></button>
+    <button class="btn primary" id="hdr-launch" type="button" data-open-launch aria-label="Launch console"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Launch console</span></button>
+  </div>
+</header>
+
+<main>
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<section class="view active" id="view-dashboard">
+  <div id="err-banner" class="net-banner bad" hidden>
+    <span class="net-dot"></span><span id="err-text"></span>
+    <button class="btn small" id="err-retry" type="button">Try again</button>
+  </div>
+  <div id="net-banner" class="net-banner">
+    <span class="net-dot" id="net-dot"></span><b id="net-title">Loading live data</b><span id="net-detail">Waiting for weather and airspace.</span>
+  </div>
+
+  <div class="dash">
+    <div class="col">
+      <section class="card verdict" id="status-card" aria-labelledby="verdict-h">
+        <div class="verdict-head">
+          <div class="go-badge" id="go-badge">
+            <h1 class="eyebrow" id="verdict-h">Ready to launch?</h1>
+            <div class="go-label" id="go-label" role="status">—</div>
+            <p class="soft" id="go-summary">Checking conditions…</p>
+          </div>
+          <button class="btn primary large" type="button" data-open-launch>Open launch console <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        </div>
+        <div class="factors" id="factors-list"></div>
+      </section>
+
+      <section class="card" id="weather-card">
+        <header class="card-head"><h2>Weather</h2><span class="muted loc" id="hdr-loc" title="Hover to show your location"></span></header>
+        <div class="wx-main">
+          <div class="wx-now">
+            <span id="wx-icon"></span>
+            <div><div class="big"><span id="wx-temp">—</span><small>°C</small></div><div class="soft" id="wx-desc">—</div></div>
+          </div>
+          <div class="wx-now">
+            <svg id="compass-svg" viewBox="0 0 130 130" aria-hidden="true">
+              <circle class="ring" cx="65" cy="65" r="62"/>
+              <g id="ticks"></g>
+              <text x="65" y="24">N</text><text x="112" y="69">E</text><text x="65" y="115">S</text><text x="18" y="69">W</text>
+              <g id="wind-arrow"><path d="M65 94V40M65 32l-6 13h12z"/></g>
+            </svg>
+            <div><div class="big"><span id="wind-speed">—</span><small>km/h</small></div>
+              <div class="soft">Wind <span id="wind-from"></span> · gusts <span id="wind-gust">—</span> km/h</div></div>
+          </div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Rain</dt><dd><span id="wx-precip">—</span></dd></div>
+          <div class="fact"><dt>Cloud</dt><dd><span id="wx-cloud">—</span></dd></div>
+          <div class="fact"><dt>Visibility</dt><dd><span id="wx-vis">—</span></dd></div>
+          <div class="fact"><dt>Daylight left</dt><dd id="daylight-left">—</dd></div>
+        </dl>
+        <details class="adv">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>More weather</span></summary>
+          <dl class="facts">
+            <div class="fact"><dt>Humidity</dt><dd><span id="hum-val">—</span>%</dd></div>
+            <div class="fact"><dt>Dew point</dt><dd><span id="dewpoint">—</span> °C</dd></div>
+            <div class="fact"><dt>Pressure</dt><dd><span id="pres-val">—</span> hPa</dd></div>
+            <div class="fact"><dt>UV index</dt><dd><span id="wx-uv">—</span></dd></div>
+            <div class="fact"><dt>Wind direction</dt><dd><span id="wind-deg">—</span>°</dd></div>
+            <div class="fact"><dt>Sunrise</dt><dd><span id="sunrise">—</span></dd></div>
+            <div class="fact"><dt>Sunset</dt><dd><span id="sunset">—</span></dd></div>
+            <div class="fact"><dt>Moon</dt><dd><span id="moon-phase">—</span></dd></div>
+            <div class="fact wide"><dt>Ground dryness</dt><dd><span id="dryness-val">—</span>% <small id="dryness-sub"></small></dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" id="aircraft-card">
+        <header class="card-head">
+          <div><h2>Airspace</h2><p class="muted" id="ac-count">Looking for aircraft…</p></div>
+          <div class="row"><span class="ac-badge" id="ac-badge">—</span>
+            <button class="icon-btn" id="aircraft-refresh" type="button" aria-label="Refresh airspace and weather" title="Refresh airspace and weather"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+        </header>
+        <div id="ac-table-wrap" class="table-wrap"><div class="empty-state">Loading…</div></div>
+        <p class="help ac-credit">Aircraft data: <a href="https://www.adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL) and <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a></p>
+      </section>
+    </div>
+
+    <aside class="col">
+      <section class="card device" id="launch-summary-card">
+        <header class="card-head">
+          <div><h2>Launch controller</h2><p class="muted" id="ds-link">Not connected</p></div>
+          <span class="go-badge link-badge idle" id="ds-go-badge"><span id="ds-go-label">Offline</span></span>
+        </header>
+        <div class="when-off">
+          <p class="help">Needed to launch. Connects over Bluetooth.</p>
+          <button class="btn" type="button" data-open-launch>Connect</button>
+        </div>
+        <dl class="kvs when-on">
+          <div class="kv continuity-unknown" id="ds-continuity-item"><dt>Igniter circuit</dt><dd><span id="ds-continuity">Unknown</span><button class="continuity-override" id="ds-continuity-override" type="button" hidden>Ignore</button></dd></div>
+          <div class="kv temperature-item"><dt>Temperature</dt><dd><span id="ds-temperature">—</span><small id="ds-temperature-sub"></small><button class="continuity-override" id="ds-temperature-override" type="button" hidden>Ignore</button></dd></div>
+          <div class="kv"><dt>Armed</dt><dd><span id="ds-armed">—</span></dd></div>
+          <div class="kv"><dt>Countdown</dt><dd><span id="ds-countdown">—</span></dd></div>
+          <div class="kv"><dt>Open dashboards</dt><dd><span id="ds-clients">—</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="card device" id="rocket-computer-card">
+        <header class="card-head">
+          <div><h2>Rocket computer</h2><p class="muted" id="rc-link">Not connected</p></div>
+          <span class="go-badge link-badge idle" id="rc-go-badge"><span id="rc-go-label">Optional</span></span>
+        </header>
+        <p class="help" id="rc-note">Optional. Only for rockets with onboard electronics.</p>
+        <dl class="kvs when-on">
+          <div class="kv" id="rc-recording-item"><dt>Recording</dt><dd><span id="rc-recording">—</span></dd></div>
+          <div class="kv"><dt>Flight phase</dt><dd><span id="rc-phase">—</span></dd></div>
+          <div class="kv"><dt>Mission</dt><dd><span id="rc-mission">—</span></dd></div>
+          <div class="kv"><dt>Camera</dt><dd><span id="rc-camera">—</span></dd></div>
+          <div class="kv"><dt>Last contact</dt><dd><span id="rc-last-contact">—</span></dd></div>
+        </dl>
+        <dl class="facts" id="rc-telem-row" hidden>
+          <div class="fact"><dt>Altitude</dt><dd><span id="rc-alt">—</span></dd></div>
+          <div class="fact"><dt>Climb rate</dt><dd><span id="rc-vz">—</span></dd></div>
+          <div class="fact"><dt>Acceleration</dt><dd><span id="rc-amag">—</span></dd></div>
+          <div class="fact"><dt>Pressure</dt><dd><span id="rc-pressure">—</span></dd></div>
+          <div class="fact"><dt>Air temp</dt><dd><span id="rc-temp-bmp">—</span></dd></div>
+        </dl>
+        <div class="row">
+          <button class="btn" id="rc-connect" type="button">Connect</button>
+          <button class="btn ghost" id="rc-disconnect" type="button" disabled>Disconnect</button>
+        </div>
+        <details class="adv when-on">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Manual control</span></summary>
+          <div class="two">
+            <button class="btn small" id="rc-arm" type="button" disabled>Arm and record</button>
+            <button class="btn small" id="rc-disarm" type="button" disabled>Disarm</button>
+            <button class="btn small" id="rc-start-rec" type="button" disabled>Start recording</button>
+            <button class="btn small" id="rc-stop-rec" type="button" disabled>Stop recording</button>
+            <button class="btn small" id="rc-ground-test" type="button" disabled>Ground test</button>
+            <button class="btn small danger" id="rc-abort" type="button" disabled>Abort</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="rocket-card">
+        <header class="card-head">
+          <div><h2 id="rocket-name">—</h2><p class="muted"><span id="rocket-motor-class">—</span> motor · <span id="rocket-mass">—</span></p></div>
+          <button class="btn small" id="rocket-badge" type="button">Edit</button>
+        </header>
+        <p class="note-box" id="rocket-plan-note" hidden><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span id="rocket-plan-note-text"></span></p>
+        <div class="hero"><span class="muted">Expected altitude</span><b id="fm-apogee">—</b><span class="muted" id="fm-apogee-sub">—</span></div>
+        <dl class="kvs">
+          <div class="kv"><dt>Speed leaving the rail</dt><dd><span id="fm-rail">—</span><small id="fm-rail-sub"></small></dd></div>
+          <div class="kv"><dt>Maximum wind</dt><dd><span id="fm-wind">—</span><small id="fm-wind-sub"></small></dd></div>
+          <div class="kv"><dt>Clear airspace needed</dt><dd><span id="fm-airspace">—</span><small id="fm-airspace-sub"></small></dd></div>
+          <div class="kv"><dt>Mission time</dt><dd><span id="fm-duration">—</span><small id="fm-duration-sub"></small></dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+  <p id="footer-ts" class="help">Updates every 5 minutes</p>
+</section>
+
+<!-- ══════════════ LIVE ══════════════ -->
+<section class="view" id="view-live">
+  <div class="live-strip">
+    <dl class="live-status">
+      <div><dt>Conditions</dt><dd id="live-verdict">—</dd></div>
+      <div><dt>Controller</dt><dd id="live-controller">Offline</dd></div>
+      <div><dt>Rocket</dt><dd id="live-rocket">Offline</dd></div>
+    </dl>
+    <div class="live-center">
+      <ol class="live-timeline" id="live-timeline"></ol>
+      <div class="live-clock" id="live-clock">T- --:--</div>
+      <p id="live-state">No countdown</p>
+    </div>
+    <div class="live-dials"><canvas id="live-speed-dial"></canvas><canvas id="live-altitude-dial"></canvas></div>
+  </div>
+  <div class="live-grid">
+    <section class="card">
+      <header class="card-head"><div><h2>Last two minutes</h2><p class="muted">A gap means no data arrived. Flight data shows only on the device connected to the rocket.</p></div>
+        <span class="fv-legend" id="live-legend" hidden><i style="color:var(--ok)"></i>measured<i class="dashed" style="color:var(--gold)"></i>planned</span></header>
+      <div class="live-charts">
+        <div class="live-chart"><div class="live-chart-head"><span>Altitude above the pad</span><b class="mono" id="live-altitude-value">No data</b></div><canvas id="live-altitude"></canvas></div>
+        <div class="live-chart"><div class="live-chart-head"><span>Vertical speed</span><b class="mono" id="live-speed-value">No data</b></div><canvas id="live-speed"></canvas></div>
+        <div class="live-chart"><div class="live-chart-head"><span>Acceleration</span><b class="mono" id="live-acceleration-value">No data</b></div><canvas id="live-acceleration"></canvas></div>
+        <div class="live-chart"><div class="live-chart-head"><span>Controller temperature</span><b class="mono" id="live-temperature-value">No data</b></div><canvas id="live-temperature"></canvas></div>
+      </div>
+    </section>
+    <section class="card">
+      <header class="card-head"><div><h2>Launch log</h2><p class="muted" id="log-status">Nothing logged yet</p></div>
+        <button class="btn small" id="log-download" type="button" disabled>Download</button></header>
+      <div id="log-list"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ══════════════ LAUNCH SITE FINDER ══════════════ -->
+<section class="view" id="view-finder">
+  <div class="split">
+    <aside class="card controls-panel">
+      <h1>Find a launch site</h1>
+      <p class="soft">Searches the map for open ground that keeps its distance from roads, houses and other hazards.</p>
+      <div class="two">
+        <div class="field"><label for="lf-lat">Latitude</label><span class="num"><input id="lf-lat" type="number" step="0.0001"></span></div>
+        <div class="field"><label for="lf-lon">Longitude</label><span class="num"><input id="lf-lon" type="number" step="0.0001"></span></div>
+      </div>
+      <button class="btn block" id="lf-locate" type="button"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Use my location</button>
+      <div class="field inline"><label for="lf-radius">Search radius</label><span class="num"><input id="lf-radius" type="number" min="1" max="15" step="0.5" value="5"><span>km</span></span></div>
+      <button class="btn primary large block" id="lf-analyze" type="button">Find sites</button>
+      <div id="finder-banner" class="net-banner warn"><span class="net-dot"></span><b id="finder-status">Waiting for location</b><span id="finder-detail"></span></div>
+
+      <details class="adv">
+        <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Safety distances</span></summary>
+        <div id="lf-toggles">
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-road" checked>Roads</label><span class="num"><input id="lf-road" type="number" min="20" max="800" step="1" value="180" aria-label="Roads: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-highway" checked>Highways</label><span class="num"><input id="lf-highway" type="number" min="100" max="10000" step="1" value="3000" aria-label="Highways: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-power" checked>Power lines</label><span class="num"><input id="lf-power" type="number" min="50" max="1500" step="1" value="450" aria-label="Power lines: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-housing" checked>Housing</label><span class="num"><input id="lf-housing" type="number" min="100" max="2000" step="1" value="900" aria-label="Housing: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-settlement" checked>Settlements</label><span class="num"><input id="lf-settlement" type="number" min="300" max="5000" step="1" value="1500" aria-label="Settlements: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-rail" checked>Railways</label><span class="num"><input id="lf-rail" type="number" min="50" max="1500" step="1" value="250" aria-label="Railways: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-airport" checked>Airports</label><span class="num"><input id="lf-airport" type="number" min="500" max="10000" step="250" value="5000" aria-label="Airports: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-trees" checked>Trees</label><span class="num"><input id="lf-trees" type="number" min="20" max="1000" step="1" value="250" aria-label="Trees: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-public" checked>Public areas</label><span class="num"><input id="lf-public" type="number" min="50" max="1500" step="1" value="300" aria-label="Public areas: minimum distance in metres"><span>m</span></span></div>
+          <div class="hz"><label><input type="checkbox" class="switch lf-tog" id="lf-en-water" checked>Water</label><span class="num"><input id="lf-water" type="number" min="20" max="1500" step="1" value="200" aria-label="Water: minimum distance in metres"><span>m</span></span></div>
+        </div>
+      </details>
+      <details class="adv">
+        <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Ranking and detail</span></summary>
+        <div class="field"><label for="lf-sort">Sort by</label><select class="select" id="lf-sort"><option value="score">Safest first</option><option value="distance">Closest first</option><option value="field">Most open field first</option></select></div>
+        <div class="field"><label for="lf-fieldpref">Open fields</label><select class="select" id="lf-fieldpref"><option value="prefer">Prefer</option><option value="require">Only open fields</option><option value="ignore">Ignore</option></select></div>
+        <div class="field inline"><label for="lf-minscore">Minimum score</label><span class="num"><input id="lf-minscore" type="number" min="0" max="100" value="62"><span>/ 100</span></span></div>
+        <div class="field inline"><label for="lf-results">Number of results</label><span class="num"><input id="lf-results" type="number" min="5" max="60" value="15"></span></div>
+        <div class="field inline"><label for="lf-spacing">Grid spacing</label><span class="num"><input id="lf-spacing" type="number" min="120" max="1000" step="20" value="300"><span>m</span></span></div>
+      </details>
+      <p class="note-box"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>A good score is not permission. Ask the owner, check local rules and NOTAMs, and look at the site in person. In Germany, also check the <a href="https://maptool-dipul.dfs.de/" target="_blank" rel="noopener">DIPUL map</a>.</span></p>
+    </aside>
+
+    <div class="col">
+      <section class="finder-map-wrap">
+        <div id="finder-map"></div>
+        <div class="finder-legend" id="finder-legend"><i></i>Suitable area</div>
+      </section>
+      <section class="card">
+        <header class="card-head"><div><h2>Best sites</h2><p class="muted" id="lf-summary">Nothing searched yet</p></div></header>
+        <div id="lf-results-table" class="table-wrap"><div class="empty-state">Pick a location and press Find sites.</div></div>
+        <div id="finder-feature-card" hidden><details class="adv"><summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>What is on the map here</span></summary><div class="chips" id="lf-feature-counts"></div></details></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CAMERA ══════════════ -->
+<section class="view" id="view-camera">
+  <div class="split right">
+    <div class="col">
+      <div class="camera-stage">
+        <video id="cam-source" playsinline muted></video>
+        <canvas id="cam-canvas" width="1280" height="720"></canvas>
+        <canvas id="cam-green-canvas" width="1280" height="720" aria-hidden="true" class="offstage"></canvas>
+        <canvas id="cam-stats-canvas" width="1920" height="1080" aria-hidden="true" class="offstage"></canvas>
+      </div>
+      <div id="cam-banner" class="net-banner warn"><span class="net-dot"></span><b id="cam-status">Camera off</b><span id="cam-detail">Allow camera and microphone access to start.</span></div>
+    </div>
+
+    <aside class="card controls-panel">
+      <h1>Launch camera</h1>
+      <p class="soft">Records video with the live countdown and flight data on top.</p>
+      <div class="cam-buttons">
+        <button class="btn primary large block" id="cam-record" type="button" disabled>Start recording</button>
+        <button class="btn danger large block" id="cam-stop" type="button" disabled>Stop recording</button>
+        <button class="btn block" id="cam-download-green" type="button" hidden>Download green-screen version</button>
+        <button class="btn block" id="cam-download-stats" type="button" hidden>Download stats image</button>
+      </div>
+      <dl class="kvs">
+        <div class="kv"><dt>Length</dt><dd class="mono" id="cam-duration">00:00</dd></div>
+        <div class="kv"><dt>Countdown</dt><dd id="cam-count-state">Idle</dd></div>
+        <div class="kv"><dt>Launch controller</dt><dd id="cam-ble-state">Offline</dd></div>
+        <div class="kv"><dt>Microphone</dt><dd id="cam-audio-state">Pending</dd></div>
+        <div class="kv"><dt>Saved file</dt><dd id="cam-download">None</dd></div>
+      </dl>
+      <button class="btn block" type="button" data-open-launch>Open launch console</button>
+
+      <details class="adv" open>
+        <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Text on the video</span></summary>
+        <div class="field"><label for="cam-title">Title</label><input class="text" id="cam-title" type="text" placeholder="Optional"></div>
+        <div class="two"><div class="field"><label for="cam-mission">Mission</label><input class="text" id="cam-mission" type="text" value="Flight Test"></div><div class="field"><label for="cam-site">Place</label><input class="text" id="cam-site" type="text" value="Launch Site"></div></div>
+        <div class="field"><label for="cam-telemetry">Weather and altitude</label><select class="select" id="cam-telemetry"><option value="on">Show</option><option value="off">Hide</option></select></div>
+      </details>
+      <details class="adv">
+        <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Camera and sound</span></summary>
+        <div class="two">
+          <div class="field"><label for="cam-facing">Camera</label><select class="select" id="cam-facing"><option value="environment">Back</option><option value="user">Front</option></select></div>
+          <div class="field"><label for="cam-lens">Lens</label><select class="select" id="cam-lens"><option value="1">1× standard</option><option value="0.7" selected>0.7× ultrawide</option></select></div>
+          <div class="field"><label for="cam-quality">Quality</label><select class="select" id="cam-quality"><option value="1280x720">720p</option><option value="1920x1080">1080p</option></select></div>
+          <div class="field"><label for="cam-fps">Frame rate</label><span class="num"><input id="cam-fps" type="number" min="24" max="60" value="30"><span>fps</span></span></div>
+          <div class="field"><label for="cam-audio">Microphone</label><select class="select" id="cam-audio"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div class="field"><label for="cam-sync-offset">Countdown offset</label><span class="num"><input id="cam-sync-offset" type="number" min="-5000" max="5000" step="50" value="0"><span>ms</span></span></div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<!-- ══════════════ FLIGHT VIEWER ══════════════ -->
+<section class="view" id="view-replay">
+  <div class="intro">
+    <h1>Replay a flight</h1>
+    <p class="soft">Open the flight folder from the rocket’s microSD card to see video, telemetry and events together. Everything stays in this browser.</p>
+  </div>
+
+  <div class="fv-drop" id="fv-drop" tabindex="0" role="button" aria-label="Load a flight recording">
+    <input type="file" id="fv-file-zip" accept=".zip" hidden>
+    <input type="file" id="fv-file-dir" webkitdirectory directory multiple hidden>
+    <svg class="i" aria-hidden="true"><use href="#i-import"/></svg>
+    <div class="t"><h2>Drop a flight ZIP here</h2><p class="muted">You find flights on the card under <code>/flights</code></p></div>
+    <div class="row">
+      <button class="btn primary" id="fv-pick-zip" type="button">Choose ZIP</button>
+      <button class="btn" id="fv-pick-dir" type="button">Choose folder</button>
+    </div>
+    <div class="fv-drop-status" id="fv-drop-status"></div>
+    <div class="fv-choose-list" id="fv-choose-list" hidden></div>
+  </div>
+
+  <section class="fv-app" id="fv-app" hidden>
+    <div class="fv-main">
+      <div class="card fv-player">
+        <div class="fv-canvas-wrap">
+          <canvas id="fv-canvas" width="640" height="480"></canvas>
+          <div class="fv-hud" id="fv-hud" hidden></div>
+          <div class="fv-canvas-empty" id="fv-canvas-empty">No video in this flight</div>
+        </div>
+        <div class="fv-scrub" id="fv-scrub">
+          <div class="fv-scrub-track">
+            <div class="fv-scrub-fill" id="fv-scrub-fill"></div>
+            <div class="fv-scrub-events" id="fv-scrub-events"></div>
+            <div class="fv-scrub-playhead" id="fv-scrub-playhead"></div>
+          </div>
+        </div>
+        <div class="fv-transport">
+          <button class="icon-btn" id="fv-step-back" type="button" aria-label="Previous frame" title="Previous frame"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="btn primary fv-play" id="fv-play" type="button" aria-label="Play or pause" title="Play or pause"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button class="icon-btn" id="fv-step-fwd" type="button" aria-label="Next frame" title="Next frame"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <span class="mono soft" id="fv-time">0:00.00 / 0:00.00</span>
+          <select class="select" id="fv-rate" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          <label class="chk"><input type="checkbox" class="switch" id="fv-hud-toggle" checked>Data</label>
+          <label class="chk"><input type="checkbox" class="switch" id="fv-overlay-toggle">Broadcast overlay</label>
+        </div>
+      </div>
+      <aside class="card fv-events"><h2>Events</h2><div class="fv-event-list" id="fv-event-list"></div></aside>
+    </div>
+
+    <div class="card">
+      <header class="card-head">
+        <div><h2>Charts</h2><p class="muted" id="fv-plan-status"></p></div>
+        <div class="row">
+          <button class="btn small" id="fv-plan-import" type="button">Compare with plan</button>
+          <button class="btn small ghost" id="fv-plan-remove" type="button" hidden>Hide plan</button>
+          <input type="file" id="fv-plan-file" accept=".json,application/json" hidden>
+        </div>
+      </header>
+      <div class="fv-charts" id="fv-charts"></div>
+    </div>
+
+    <div class="card">
+      <h2>Flight details</h2>
+      <div class="fv-summary" id="fv-summary"></div>
+    </div>
+
+    <div class="card">
+      <h2>Export</h2>
+      <p class="muted" id="fv-export-status">Turns this flight into a video on this computer.</p>
+      <div class="fv-export-row">
+        <div class="field"><label for="fv-export-overlay">Overlay</label><select class="select" id="fv-export-overlay"><option value="on">With flight data</option><option value="off">Plain video</option></select></div>
+        <div class="field"><label for="fv-export-rate">Render speed</label><select class="select" id="fv-export-rate"><option value="1">1× (real time)</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+        <button class="btn primary" id="fv-export-start" type="button">Export video</button>
+        <button class="btn" id="fv-export-cancel" type="button" hidden>Cancel</button>
+        <button class="btn ghost" id="fv-export-json" type="button">Download data (JSON)</button>
+      </div>
+      <div id="fv-export-progress-wrap" hidden>
+        <div class="progress"><div id="fv-export-progress-fill"></div></div>
+        <div class="help" id="fv-export-progress-text"></div>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+
+<!-- ══════════════ LAUNCH CONSOLE ══════════════ -->
+<div class="lc-overlay" id="launch-modal" aria-hidden="true">
+  <div class="lc-dialog" role="dialog" aria-modal="true" aria-labelledby="lc-title">
+    <header class="lc-head">
+      <div><h2 id="lc-title">Launch console</h2><p class="muted" id="lc-link-state">Not connected</p></div>
+      <span class="go-badge link-badge idle" id="ble-go-badge"><span id="ble-go-label">Offline</span></span>
+      <button class="icon-btn" id="lc-close" type="button" aria-label="Close launch console"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+
+    <nav class="lc-steps" id="lc-steps" aria-label="Launch steps">
+      <button class="lc-pip active" data-step="0" type="button"><b>1</b><span>Connect</span></button>
+      <button class="lc-pip" data-step="1" type="button"><b>2</b><span>Check</span></button>
+      <button class="lc-pip" data-step="2" type="button"><b>3</b><span>Arm</span></button>
+      <button class="lc-pip" data-step="3" type="button"><b>4</b><span>Launch</span></button>
+    </nav>
+
+    <div class="lc-body">
+      <div id="lc-nogo-warn" class="lc-nogo-warn" hidden></div>
+      <section class="lc-panel active" data-panel="0">
+        <h3>Connect your devices</h3>
+        <div class="lc-device" id="lc-device-controller">
+          <div class="t"><b>Launch controller</b> <span class="tag" id="lc-ctrl-badge">Required</span><p class="muted" id="lc-m-link">Offline</p></div>
+          <button class="btn primary" id="ble-connect" type="button">Connect</button>
+          <button class="btn ghost" id="ble-disconnect" type="button" disabled>Disconnect</button>
+        </div>
+        <div class="lc-device" id="lc-device-rocket">
+          <div class="t"><b>Rocket computer</b> <span class="tag" id="lc-rc-badge">Optional</span><p class="muted" id="lc-rc-link">Offline</p></div>
+          <button class="btn" id="lc-rc-connect" type="button">Connect</button>
+          <button class="btn ghost" id="lc-rc-disconnect" type="button" disabled>Disconnect</button>
+        </div>
+        <p class="help">No electronics in your rocket? Skip the rocket computer.</p>
+      </section>
+
+      <section class="lc-panel" data-panel="1">
+        <h3>Check before arming</h3>
+        <div class="continuity-check continuity-unknown" id="lc-continuity-check" role="status" aria-live="polite">
+          <span class="continuity-icon" aria-hidden="true"></span>
+          <div><strong id="lc-continuity-title">Waiting for controller</strong><small id="lc-continuity-detail">Checked automatically once the controller is connected.</small><button class="continuity-override" id="ble-continuity-override" type="button" hidden>Ignore igniter check</button></div>
+          <span class="muted req">Automatic</span>
+        </div>
+        <div class="continuity-check continuity-unknown" id="lc-temperature-check" role="status" aria-live="polite">
+          <span class="continuity-icon" aria-hidden="true"></span>
+          <div><strong id="lc-temperature-title">Waiting for controller</strong><small id="lc-temperature-detail">Checked automatically once the controller is connected.</small><button class="continuity-override" id="lc-temperature-override" type="button" hidden>Ignore limit</button></div>
+          <span class="muted req">Automatic</span>
+        </div>
+        <div class="continuity-check continuity-unknown" id="lc-rocket-check" role="status" aria-live="polite">
+          <span class="continuity-icon" aria-hidden="true"></span>
+          <div><strong id="lc-rocket-title">Rocket computer not connected</strong><small id="lc-rocket-detail">Optional. Does not block arming.</small></div>
+          <span class="muted req">Optional</span>
+        </div>
+        <div class="launch-checks">
+          <label><input type="checkbox" class="ble-check"><span>Area is clear and everyone is at a safe distance<small id="lc-chute-note" hidden></small></span></label>
+          <label><input type="checkbox" class="ble-check"><span>Weather, aircraft and launch site are checked</span></label>
+          <label><input type="checkbox" class="ble-check"><span>No power lines, roads, buildings or bystanders inside the safety radius</span></label>
+          <label><input type="checkbox" class="ble-check"><span>Rocket is secured, igniter is connected, everyone knows the abort word</span></label>
+          <label><input type="checkbox" class="ble-check"><span>Water deluge is running</span></label>
+        </div>
+      </section>
+
+      <section class="lc-panel" data-panel="2">
+        <h3>Arm the controller</h3>
+        <p class="soft">After arming, the igniter can fire. A connected rocket computer starts recording too.</p>
+        
+        <dl class="kvs">
+          <div class="kv"><dt>Armed</dt><dd id="ble-armed">No</dd></div>
+          <div class="kv"><dt>Igniter circuit</dt><dd id="ble-continuity">Unknown</dd></div>
+          <div class="kv temperature-item"><dt>Temperature</dt><dd><span id="ble-temperature">—</span><button class="continuity-override" id="ble-temperature-override" type="button" hidden>Ignore</button><small id="ble-temperature-sub"></small></dd></div>
+          <div class="kv"><dt>Rocket recording</dt><dd id="lc-rc-armed-rec">—</dd></div>
+          <div class="kv"><dt>Connection</dt><dd id="ble-control-mode">—</dd></div>
+        </dl>
+        <div class="two">
+          <button class="btn danger large" id="ble-arm" type="button" disabled>Arm</button>
+          <button class="btn large" id="ble-disarm" type="button" disabled>Disarm</button>
+        </div>
+      </section>
+
+      <section class="lc-panel" data-panel="3">
+        <div class="lc-count"><div class="lc-countdown-big" id="ble-countdown">Idle</div><p class="soft" id="ble-countdown-sub">No countdown running</p></div>
+        <div class="field inline" id="count-length-field"><label for="ble-count-seconds">Countdown length</label><span class="num"><input id="ble-count-seconds" type="number" min="5" max="60" value="10"><span>s</span></span></div>
+        <dl class="kvs">
+          <div class="kv"><dt>Controller</dt><dd id="lc-cd-ctrl">—</dd></div>
+          <div class="kv"><dt>Rocket computer</dt><dd id="lc-cd-rc">—</dd></div>
+        </dl>
+        <div class="lc-actions">
+          <button class="btn primary large" id="ble-launch" type="button" disabled>Start countdown</button>
+          <button class="btn large" id="ble-hold" type="button" disabled>Hold</button>
+          <button class="btn danger large" id="ble-abort" type="button" disabled>Abort</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="lc-foot">
+      <button class="btn ghost" id="lc-back" type="button" disabled>Back</button>
+      <p class="help" id="ble-note">Connect the launch controller to begin.</p>
+      <button class="btn primary" id="lc-next" type="button">Next</button>
+    </footer>
+  </div>
+</div>
+
+<div class="s-overlay" id="settings-overlay"></div>
+<aside id="settings-panel" aria-hidden="true" aria-label="Settings" inert>
+  <header class="sp-hd"><h2>Your rocket</h2><button class="icon-btn" id="settings-close" type="button" aria-label="Close settings"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="sp-body">
+    <div class="field"><label for="rp-profile-select">Saved rockets</label><select class="select" id="rp-profile-select"></select></div>
+    <div class="row">
+      <button class="btn small" id="profile-load" type="button">Use this one</button>
+      <button class="btn small" id="profile-duplicate" type="button">Save as new</button>
+      <button class="btn small ghost danger-t" id="profile-delete" type="button">Delete</button>
+    </div>
+    <p class="help" id="profile-status"></p>
+
+    <h3>Rocket</h3>
+    <div class="field"><label for="rp-name">Name</label><input class="text" id="rp-name" type="text" maxlength="64"></div>
+    <div class="two">
+      <div class="field"><label for="rp-length-mm">Length</label><span class="num"><input id="rp-length-mm" type="number" min="100" max="4000" step="1"><span>mm</span></span></div>
+      <div class="field"><label for="rp-diameter-mm">Diameter</label><span class="num"><input id="rp-diameter-mm" type="number" min="10" max="300" step="1"><span>mm</span></span></div>
+      <div class="field"><label for="rp-mass-g">Launch weight</label><span class="num"><input id="rp-mass-g" type="number" min="20" max="50000" step="1"><span>g</span></span></div>
+      <div class="field"><label for="rp-rail-length">Launch rail</label><span class="num"><input id="rp-rail-length" type="number" min="0.5" max="8" step="0.1"><span>m</span></span></div>
+    </div>
+    <h3>Motor</h3>
+    <div class="two">
+      <div class="field"><label for="rp-motor-class">Class</label><select class="select" id="rp-motor-class"></select></div>
+      <div class="field"><label for="rp-burn-time">Burn time</label><span class="num"><input id="rp-burn-time" type="number" min="0.2" max="20" step="0.1"><span>s</span></span></div>
+      <div class="field"><label for="rp-impulse-ns">Total impulse</label><span class="num"><input id="rp-impulse-ns" type="number" min="0.5" max="40000" step="0.1"><span>N·s</span></span></div>
+      <div class="field"><label for="rp-recommended">Recommended motors</label><input class="text" id="rp-recommended" type="text" maxlength="80"></div>
+    </div>
+    <h3>Landing</h3>
+    <div class="two">
+      <div class="field"><label for="rp-recovery-radius">Landing area radius</label><span class="num"><input id="rp-recovery-radius" type="number" min="50" max="5000" step="10"><span>m</span></span></div>
+      <div class="field"><label for="rp-recovery-buffer">Time to recover</label><span class="num"><input id="rp-recovery-buffer" type="number" min="1" max="90" step="1"><span>min</span></span></div>
+    </div>
+    <details class="adv">
+      <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Advanced</span></summary>
+      <div class="two">
+        <div class="field"><label for="rp-cd">Drag coefficient</label><span class="num"><input id="rp-cd" type="number" min="0.2" max="1.8" step="0.01"></span></div>
+        <div class="field"><label for="rp-descent-rate">Descent speed</label><span class="num"><input id="rp-descent-rate" type="number" min="1" max="25" step="0.1"><span>m/s</span></span></div>
+      </div>
+      <div class="field"><label for="rp-notes">Notes</label><textarea class="text" id="rp-notes" rows="3"></textarea></div>
+    </details>
+
+    <h3>Flight plan</h3>
+    <dl class="kvs"><div class="kv"><dt>From NeoLabs Sim</dt><dd id="plan-name">None</dd></div></dl>
+    <p class="help" id="plan-note"></p>
+    <div class="row">
+      <button class="btn small" id="plan-import" type="button">Import plan</button>
+      <button class="btn small ghost danger-t" id="plan-remove" type="button" hidden>Remove</button>
+      <input type="file" id="plan-file" accept=".json,application/json" hidden>
+    </div>
+    <p class="help" id="plan-status" role="status"></p>
+
+    <h3>What this means for the flight</h3>
+    <dl class="kvs">
+      <div class="kv"><dt>Expected altitude</dt><dd><span id="sp-apogee">—</span></dd></div>
+      <div class="kv"><dt>Speed leaving the rail</dt><dd><span id="sp-rail-exit">—</span></dd></div>
+      <div class="kv"><dt>Average thrust</dt><dd><span id="sp-thrust">—</span></dd></div>
+      <div class="kv"><dt>Thrust to weight</dt><dd><span id="sp-twr">—</span></dd></div>
+      <div class="kv"><dt>Maximum wind</dt><dd><span id="sp-safe-wind">—</span></dd></div>
+      <div class="kv"><dt>Drift at maximum wind</dt><dd><span id="sp-drift">—</span></dd></div>
+      <div class="kv"><dt>Clear airspace needed</dt><dd><span id="sp-airspace">—</span></dd></div>
+      <div class="kv"><dt>Mission time</dt><dd><span id="sp-mission">—</span></dd></div>
+    </dl>
+
+    <h3>Firmware</h3>
+    <details class="adv">
+      <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Launch controller</span></summary>
+      <div class="firmware-update-card" id="firmware-update-card">
+        <dl class="kvs"><div class="kv"><dt>Installed</dt><dd id="firmware-current">Not connected</dd></div><div class="kv"><dt>Available</dt><dd id="firmware-available">Not checked</dd></div></dl>
+        <div class="progress" id="firmware-progress" hidden><div id="firmware-progress-fill"></div></div>
+        <p class="help" id="firmware-update-status"></p>
+        <button class="btn block" id="firmware-update" type="button" disabled>Check and update</button>
+      </div>
+    </details>
+    <details class="adv">
+      <summary><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg><span>Rocket computer</span></summary>
+      <div class="firmware-update-card" id="rc-firmware-update-card">
+        <dl class="kvs"><div class="kv"><dt>Installed</dt><dd id="rc-firmware-current">Not connected</dd></div><div class="kv"><dt>Available</dt><dd id="rc-firmware-available">Not checked</dd></div></dl>
+        <div class="progress" id="rc-firmware-progress" hidden><div id="rc-firmware-progress-fill"></div></div>
+        <p class="help" id="rc-firmware-update-status"></p>
+        <button class="btn block" id="rc-firmware-update" type="button" disabled>Check and update</button>
+      </div>
+    </details>
+  </div>
+  <footer class="sp-ft"><button class="btn primary block" id="settings-save" type="button">Save rocket</button></footer>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

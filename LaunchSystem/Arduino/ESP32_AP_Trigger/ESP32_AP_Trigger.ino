@@ -238,7 +238,14 @@ class CommandCallbacks : public NimBLECharacteristicCallbacks {
       return;
     }
     if (otaActive || otaRebootAt) { lastError = "update_active"; publishStatus(); return; }
-    if (cmd == "abort" || cmd == "disarm") { safeStop(""); startBuzzer(BUZZER_DISARM_MS); publishStatus(); return; }
+    if (cmd == "abort" || cmd == "disarm") {
+      // Holding a countdown is a full disarm. Resuming means checking and arming again.
+      const bool hold = cmd == "disarm" && countdown && jsonString(body, "reason") == "hold";
+      safeStop(hold ? "hold" : "");
+      startBuzzer(BUZZER_DISARM_MS);
+      publishStatus();
+      return;
+    }
     if (cmd == "auth") {
       lastError = jsonString(body, "code") == LAUNCH_CODE ? "auth_ok" : "auth_failed";
       publishStatus();
@@ -313,6 +320,7 @@ class CommandCallbacks : public NimBLECharacteristicCallbacks {
         armed = false;
         countdown = false;
         continuityOverride = false;
+        temperatureOverride = false;
         ownerSid = "";
         startBuzzer(BUZZER_TRIGGER_MS);
       }
